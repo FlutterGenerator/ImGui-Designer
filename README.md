@@ -50,3 +50,4 @@ Python 3.8+ only, no pip installs. The server binds to 127.0.0.1 and refuses cro
 - Font Awesome Free: SIL OFL 1.1 font (web/vendor/LICENSE-fontawesome.txt). stb_image: public domain.
 - Shader license: CC BY-NC 4.0; the baked code keeps the credit and license line. The shaders are DirectX 11 / C++ only. Other languages get a placeholder.
 - `data/` is your local data (API keys in `settings.json`, uploaded images in `assets/`); the release ZIP never includes it. `data/settings.json` holds your API keys in plain text. Don't commit or share it.
+- ALL API KEYS STORED IN RAW TEXT
