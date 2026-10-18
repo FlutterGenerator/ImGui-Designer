@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImGui Designer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23294a7a'/><rect x='2' y='2' width='12' height='3' fill='%234296fa'/><rect x='3' y='7' width='10' height='2' fill='%23ccc'/><rect x='3' y='11' width='6' height='2' fill='%23ccc'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <nav id="menubar"></nav>
+  <div id="toolbar">
+    <button data-cmd="undo" title="Undo (Ctrl+Z)">↶</button><button data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
+    <span class="tsep"></span>
+    <button data-cmd="addWindow" title="New window">＋ Window</button>
+    <span class="tsep"></span>
+    <div class="seg" id="uiSeg" title="Simple hides advanced widgets and options"><button data-ui="simple">Simple</button><button data-ui="advanced">Advanced</button></div>
+    <span class="tsep"></span>
+    <div class="seg" id="modeSeg"><button data-mode="design" class="on" title="Design mode">Design</button><button data-mode="preview" title="Preview / interact (Ctrl+P)">Preview</button></div>
+    <span class="tsep"></span>
+    <button data-cmd="zoomOut" title="Zoom out">−</button><span id="zoomLbl" title="Reset zoom (Ctrl+0)" data-cmd="zoomReset">100%</span><button data-cmd="zoomIn" title="Zoom in">＋</button>
+    <button data-cmd="fit" title="Fit windows">Fit</button>
+    <label class="tchk"><input type="checkbox" id="optGrid" checked> Grid</label>
+    <label class="tchk"><input type="checkbox" id="optSnap" checked> Snap</label>
+    <select id="optGridSize" title="Grid size"><option>4</option><option selected>8</option><option>10</option><option>16</option></select>
+    <span class="tsep"></span>
+    <select id="themeQuick" title="Theme preset"></select>
+    <span class="grow"></span>
+    <span id="projName" title="Project name" contenteditable="true" spellcheck="false">Untitled</span>
+    <button data-cmd="save" title="Save to server (Ctrl+S)">Save</button>
+    <button data-cmd="export" class="primary" title="Export (Ctrl+E)">Export</button>
+  </div>
+</header>
+<main id="main">
+  <aside id="left" class="panel">
+    <div class="tabs" data-tabs="left"><button data-tab="palette" class="on">Widgets</button><button data-tab="templates">Presets</button><button data-tab="assets">Images</button><button data-tab="outline">Outline</button></div>
+    <div class="tabpane on" id="tab-palette"><input class="search" id="paletteSearch" placeholder="Search widgets…"><div id="palette"></div></div>
+    <div class="tabpane" id="tab-templates"><div id="templates"></div></div>
+    <div class="tabpane" id="tab-assets"><div id="assets"></div></div>
+    <div class="tabpane" id="tab-outline"><div id="outline"></div></div>
+  </aside>
+  <div class="splitter" data-split="left"></div>
+  <section id="center">
+    <div id="viewport"><div id="stage"></div><div id="dropLine"></div></div>
+    <div id="refbar"></div>
+  </section>
+  <div class="splitter" data-split="right"></div>
+  <aside id="right" class="panel">
+    <div class="tabs" data-tabs="right"><button data-tab="inspector" class="on">Inspector</button><button data-tab="style">Style</button><button data-tab="code">Code</button><button data-tab="ai">AI</button></div>
+    <div class="tabpane on" id="tab-inspector"><div id="inspector"></div></div>
+    <div class="tabpane" id="tab-style"><div id="styleEditor"></div></div>
+    <div class="tabpane" id="tab-code"><div id="codePanel"></div></div>
+    <div class="tabpane" id="tab-ai"><div id="aiPanel"></div></div>
+  </aside>
+</main>
+<footer id="status"><span id="statusSel">Nothing selected</span><span class="grow"></span><span id="statusMsg"></span><span id="statusSave"></span></footer>
+<div id="ctxmenu" class="popup"></div>
+<div id="dragGhost"></div>
+<div id="modal"><div class="modal-box"><div class="modal-head"><b id="modalTitle"></b><button id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# local data: API keys, uploads, saved projects
+data/
+projects/
