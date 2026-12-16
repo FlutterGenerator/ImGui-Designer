@@ -1,5 +1,5 @@
 """ImGui Designer local server. Stdlib only: python server.py [port]"""
-import http.server, json, os, re, sys, io, zipfile, base64, uuid, urllib.request, urllib.error, urllib.parse, webbrowser, threading
+import http.server, json, os, re, sys, io, zipfile, base64, uuid, urllib.request, urllib.error, urllib.parse, webbrowser, threading, socket
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WEB, SHADERS, DATA, PROJECTS = (os.path.join(ROOT, d) for d in ("web", "shaders", "data", "projects"))
@@ -422,12 +422,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     nums = [a for a in sys.argv[1:] if a.isdigit()]
     port = int(nums[0]) if nums else 8765
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+    host = "0.0.0.0"
+
+    # Automatically detect local network IP
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.connect(("8.8.8.8", 80))
+        local_ip = sock.getsockname()[0]
+        sock.close()
+    except OSError:
+        local_ip = "127.0.0.1"
+
+    srv = http.server.ThreadingHTTPServer((host, port), Handler)
+
     url = "http://127.0.0.1:%d" % port
-    print("ImGui Designer " + APP_VERSION + " running at " + url + "  (Ctrl+C to stop)")
+    network_url = "http://%s:%d" % (local_ip, port)
+
+    print("ImGui Designer " + APP_VERSION + " running:")
+    print("Local:   " + url)
+    print("Network: " + network_url)
+    print("Press Ctrl+C to stop")
+
     if "--no-browser" not in sys.argv:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        srv.server_close()
